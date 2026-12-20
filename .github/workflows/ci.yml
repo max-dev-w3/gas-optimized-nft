@@ -1,4 +1,4 @@
-﻿name: Solidity Gas Benchmark CI
+name: Solidity Gas Benchmark CI
 on:
   push:
     branches: [ main ]
@@ -12,5 +12,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '20'
-      - run: npm install
-      - run: npx hardhat test
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps --no-audit --no-fund
+      - name: Compile and run gas benchmarks
+        run: npx hardhat test
